@@ -80,15 +80,13 @@ psx_freeze_heartbeat.json
 .psxrecomp_write_probe
 starvation_dump.jsonl
 
-# Diagnostic dumps (root-level) — keep catalog / probe trackable
+# Diagnostic dumps (root-level) — keep only the curated catalog trackable.
+# Per-machine probes (disc_probe*.json, disc_set.json) embed absolute paths
+# and must never be committed.
 /*.json
 /*.bmp
 /*.png
 !/catalog_identity.json
-!/disc_probe.json
-# Multi-disc sets (update_disc_set.py): per-disc probes + the set verdict.
-!/disc_probe.*.json
-!/disc_set.json
 !/.recomp.json
 
 # Local agent files — never commit (DW7-recomp local policy)

@@ -4,16 +4,22 @@
 [game]
 name = "DW7"
 id = "SLUS-P0120"
-players = 2
+players = 1
+# Boot EXE name. The compiled game carries the code; this path is only used by
+# source builds / the optional text-image guard, and may be absent at runtime.
 exe = "disc/SLUSP012.06"
-# Multi-disc roster (Disc 1 of 2). The runtime can mount either disc;
-# DW7 is an N-programs set (Disc 2 boots its own EXE SLUSP013.46), so a
+# Multi-disc roster is intentionally NOT declared here. A release ships no
+# roster, so the runtime scans the player's disc/ folder and builds Disc 1 /
+# Disc 2 slots from the images actually present (filename order). Declaring
+# author-machine paths here made the shipped launcher roster point at files
+# that do not exist and broke CHANGE DISC.
+#
+# DW7 is an N-programs set: Disc 2 boots its own EXE (SLUSP013.46), so a
 # mid-game 1->2 swap still needs Disc 2 statically recompiled (framework).
-discs = [
-  "/mnt/c/Users/dferron/Desktop/opencode working folder/Dragon Warrior Vii pc port/PSX version/Dragon Warrior VII (Disc 1).cue",
-  "/mnt/c/Users/dferron/Desktop/opencode working folder/Dragon Warrior Vii pc port/PSX version/Dragon Warrior VII (Disc 2).cue",
-]
-disc_serials = ["SLUS-P0120", "SLUS-P0134"]
+# For a local development roster, uncomment and use paths relative to the exe
+# directory (the player's filenames must match):
+# discs = ["disc/Dragon Warrior VII (Disc 1).cue", "disc/Dragon Warrior VII (Disc 2).cue"]
+# disc_serials = ["SLUS-P0120", "SLUS-P0134"]
 load_address = "0x80017F00"
 entry_pc = "0x8008E284"
 text_size = "0x000A4800"

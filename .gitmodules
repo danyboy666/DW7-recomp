@@ -1,4 +1,4 @@
 [submodule "psxrecomp"]
 	path = psxrecomp
-	url = https://github.com/mstan/psxrecomp.git
-	branch = master
+	url = https://github.com/danyboy666/psxrecomp.git
+	branch = dw7-local-fixes
