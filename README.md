@@ -256,6 +256,11 @@ Further options (config-only today): PGXP (`perspective_texturing`,
 `psx.enhancement.pgxp` mod), HD texture packs (OpenGL), and
 `internal_resolution = "8k"`.
 
+Audio uses a 350 ms pull-mode output buffer (`[audio] buffer_ms` in
+`game.toml`) so a short host or CD-load stall does not drain the queue and
+produce an audible gap. Lower it (for example 180–250) if menu or FMV sound
+feels late; the allowed range is 30–500.
+
 ## Enhanced FMVs (BYOD, local only)
 
 The seven full-screen cinematics (title logo, the five intro parts, credits)

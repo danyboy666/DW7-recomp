@@ -59,6 +59,13 @@ aspect_ratio = "4:3"
 depth24_trailing_margin = 0
 render_thread = true
 
+[audio]
+# Pull-mode output buffer. The host occasionally blocks for ~300 ms on a
+# guest/CD load; the old 180 ms buffer drained completely and produced an
+# audible gap. 350 ms covers that stall (range 30..500). This adds output
+# latency; lower it if menu/FMV sync feels late.
+buffer_ms = 350
+
 [controller]
 # PS1 DualShock: analog by default (pads report ID 0x73).
 default_mode = "analog"
