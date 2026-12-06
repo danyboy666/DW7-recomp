@@ -44,8 +44,9 @@ A native PC port of **Dragon Warrior VII** (PlayStation, 2001), built with
 
 ## Status
 
-Boots and runs on **Linux** and **Windows** with the OpenGL, Vulkan or software
-renderer:
+Boots and runs on **Linux** and **Windows** with the OpenGL or software
+renderer. (A Vulkan backend exists in the framework but is only compiled when
+the Vulkan SDK and `glslc` are present; the bundled releases are OpenGL.)
 
 - intro and title screens, and the main menu (**Continue / New Game /
   Delete File**) — menus render and accept input
@@ -125,8 +126,16 @@ cmake -S . -B build-release -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release --target psx-runtime
 ```
 
-Output: `build-release/DW7_Recompiled`. There are currently no CI workflows in
-this repository; builds are produced locally.
+Output: `build-release/DW7_Recompiled`. A lightweight validation workflow
+(`.github/workflows/validate.yml`) checks the config, pins and generated C on
+push; release binaries are still produced locally.
+
+The framework is pinned to the project fork
+[`danyboy666/psxrecomp`](https://github.com/danyboy666/psxrecomp) branch
+`dw7-local-fixes`, which carries the DW7 runtime fixes that are not upstream
+yet. `git submodule update --init` fetches that branch. Tags **v0.2.4 and
+earlier** point at a commit that was never published, so they cannot be built
+from a fresh clone; use `v0.2.5` or later for source builds.
 
 ## In-game menu
 
@@ -193,8 +202,10 @@ D-pad + A/B also drive it. The menu pauses the game while open.
 
 ### Multi-disc
 
-Disc 1 and Disc 2 are both registered in `game.toml` (`discs` /
-`disc_serials`), and the menu can mount either. **CHANGE DISC also records the
+The release config intentionally ships **no** `discs` roster: the runtime
+scans `disc/` and exposes every image it finds to CHANGE DISC (Disc 1 first).
+A source build may declare `[game] discs` / `disc_serials` explicitly instead.
+**CHANGE DISC also records the
 choice as the boot disc** (`settings.toml [disc] selected`), so the next launch
 mounts that disc directly — needed for Disc-2 saves, which should be played by
 booting on Disc 2 rather than swapping mid-session. Note that DW7 is an

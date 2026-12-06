@@ -1,0 +1,46 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  config:
+    name: Config + generated C
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Config hygiene
+        run: |
+          python3 - <<'PY'
+          import sys, tomllib
+          with open("game.toml", "rb") as f:
+              cfg = tomllib.load(f)
+          game = cfg.get("game", {})
+
+          if game.get("players") != 1:
+              sys.exit(f"game.toml: players must be 1, got {game.get('players')!r}")
+
+          for disc in game.get("discs", []):
+              if disc.startswith("/") or ":" in disc or "\\" in disc:
+                  sys.exit(f"game.toml: shipped discs must be relative, got {disc!r}")
+
+          runtime = cfg.get("runtime", {})
+          if runtime.get("overlay_cache") is not True:
+              sys.exit("game.toml: [runtime] overlay_cache must be true")
+          print("game.toml: ok (players=1, no absolute disc paths, overlay_cache=true)")
+          PY
+
+      - name: Pins match checkout
+        run: bash psxrecomp/tools/ci/verify_pins.sh
+
+      - name: Generated C present
+        run: bash psxrecomp/tools/ci/check_generated.sh --root .
+
+      - name: Boot EXE name agrees
+        run: bash psxrecomp/tools/ci/check_boot_exe.sh .

@@ -6,8 +6,10 @@
 set -euo pipefail
 
 KEY="${1:-}"
-SRC_ROOT="${FMV_SRC:-/mnt/d/Opencode storage/dwarrior7/fmv_work/pipeline}"
-TOOLS="${FMV_TOOLS:-/mnt/d/Opencode storage/dwarrior7/fmv_tools}"
+# Override these with FMV_SRC / FMV_TOOLS; defaults are per-user scratch
+# directories so the script carries no author-machine paths.
+SRC_ROOT="${FMV_SRC:-$HOME/dw7-fmv/pipeline}"
+TOOLS="${FMV_TOOLS:-$HOME/dw7-fmv/tools}"
 OUT="${FMV_OUT:-$(cd "$(dirname "$0")/../.." && pwd)/build-release-win/fmv}"
 WIN_TOOLS="$(wslpath -w "$TOOLS")"
 
