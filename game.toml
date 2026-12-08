@@ -9,10 +9,11 @@ players = 1
 # source builds / the optional text-image guard, and may be absent at runtime.
 exe = "disc/SLUSP012.06"
 # Multi-disc roster is intentionally NOT declared here. A release ships no
-# roster, so the runtime scans the player's disc/ folder and builds Disc 1 /
-# Disc 2 slots from the images actually present (filename order). Declaring
-# author-machine paths here made the shipped launcher roster point at files
-# that do not exist and broke CHANGE DISC.
+# roster, so the runtime builds Disc 1 / Disc 2 slots from the folder of the
+# disc the player launched, then falls back to disc/ (filename order). This
+# lets players keep the images on any drive; a .cue and the files it names
+# count as one disc. Declaring author-machine paths here made the shipped
+# launcher roster point at files that do not exist and broke CHANGE DISC.
 #
 # DW7 is an N-programs set: Disc 2 boots its own EXE (SLUSP013.46), so a
 # mid-game 1->2 swap still needs Disc 2 statically recompiled (framework).
