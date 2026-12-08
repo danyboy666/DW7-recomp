@@ -91,10 +91,16 @@ read and remembers it in `disc.cfg`. `CHANGE DISC` lists every image in the
 folder in filename order (Disc 1 first), so multi-disc play works from the
 folder alone — no picker dialog on a normal launch.
 
-You can still be explicit instead: `--disc <image>` overrides the folder,
-`game.toml` `[game] discs` is used when present, and `disc.cfg` holds the
-last mounted image. Relative paths are resolved against the executable, not
-the working directory.
+**The images do not have to live in `disc/`.** If the folder has no image,
+launch with `--disc <image>` (or pick one in the first-run dialog): the
+runtime then builds the roster from the folder that image lives in, so the
+other discs kept beside it are selectable too. In-game, `GAME → CHANGE DISC`
+falls back to a file picker when only one image is known, and `GAME → LOAD
+DISC IMAGE...` mounts an image from any folder at any time.
+
+You can also be explicit in config: `game.toml` `[game] discs` is used when
+present, and `disc.cfg` holds the last mounted image. Relative paths are
+resolved against the executable, not the working directory.
 
 ## Repository layout
 
@@ -202,10 +208,20 @@ D-pad + A/B also drive it. The menu pauses the game while open.
 
 ### Multi-disc
 
-The release config intentionally ships **no** `discs` roster: the runtime
-scans `disc/` and exposes every image it finds to CHANGE DISC (Disc 1 first).
-A source build may declare `[game] discs` / `disc_serials` explicitly instead.
-**CHANGE DISC also records the
+The release config intentionally ships **no** `discs` roster. The runtime
+builds one from, in order: `game.toml [game] discs`, the folder holding the
+disc you launched, then `disc/` next to the executable. A `.cue` and the
+payload files it names count as one disc (so a cue beside its `.iso`, or a
+redump cue with track files, is not mistaken for two); the remaining images
+sort by filename, Disc 1 first. This means multi-disc works both from the
+portable `disc/` layout and from images kept on any other drive, as long as
+they sit in the same folder as the disc you booted.
+
+`GAME → CHANGE DISC` cycles the known images. With only one image known, or
+when the other disc lives elsewhere, `GAME → LOAD DISC IMAGE...` opens the
+native file picker and mounts an image from any folder, adding it to the
+roster. A source build may still declare `[game] discs` / `disc_serials`
+explicitly instead. **CHANGE DISC also records the
 choice as the boot disc** (`settings.toml [disc] selected`), so the next launch
 mounts that disc directly — needed for Disc-2 saves, which should be played by
 booting on Disc 2 rather than swapping mid-session. Note that DW7 is an
