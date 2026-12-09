@@ -66,6 +66,16 @@ aspect_ratio = "4:3"
 depth24_trailing_margin = 0
 render_thread = true
 
+[widescreen]
+# The VIDEO menu's "16:9 WIDESCREEN (3D)" ratio renders a genuinely wider
+# horizontal FOV (native-wide) instead of stretching the 4:3 frame. Fields,
+# towns, world map and battles fill the 16:9 window; FMV, menus and other
+# 4:3-pinned screens stay pillarboxed. 4:3 ORIGINAL and 16:9 STRETCH are
+# unaffected. These are runtime knobs (no generated/ regen required).
+native_wide = true
+gte_game_mode = true
+clear_reveal = true
+
 [audio]
 # Pull-mode output buffer. The host occasionally blocks for ~300 ms on a
 # guest/CD load; the old 180 ms buffer drained completely and produced an
