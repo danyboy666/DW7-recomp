@@ -82,6 +82,9 @@ nw_textured_edges = true
 # Edge fill only on the world map (its terrain continues past the 4:3 edge).
 # Elsewhere it duplicates edge texels; real geometry comes from the cull fixes.
 textured_edge_renderers = ["0x801331F0"]
+# Keep native-wide after battles so the EXP/result screen does not fall back
+# to 4:3 black pillars (the battle renderer RA).
+battle_renderers = ["0x800554EC"]
 # Recover PS1-clamped (+/-1024) projected X so real walls/floors that cross
 # the 4:3 edge render into the wide surface instead of being chopped (PGXP).
 nw_projection_correction = true
