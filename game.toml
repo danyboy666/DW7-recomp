@@ -75,6 +75,48 @@ render_thread = true
 native_wide = true
 gte_game_mode = true
 clear_reveal = true
+# Do NOT synthesise wide content by stretching edge-crossing polygons: that
+# leaves jagged holes where the mesh has no real continuation. Show only the
+# geometry the game actually authored; empty space stays black.
+nw_textured_edges = true
+# Edge fill only on the world map (its terrain continues past the 4:3 edge).
+# Elsewhere it duplicates edge texels; real geometry comes from the cull fixes.
+textured_edge_renderers = ["0x801331F0"]
+# Recover PS1-clamped (+/-1024) projected X so real walls/floors that cross
+# the 4:3 edge render into the wide surface instead of being chopped (PGXP).
+nw_projection_correction = true
+# 3D frames whose GTE renderer is not one of these are bounded interiors
+# (rooms) and present 4:3 instead of widening into black. Town/field,
+# battle and world-map terrain renderers are the exteriors.
+exterior_renderers = ["0x8005486C", "0x800554EC", "0x801331F0"]
+
+[widescreen.worldmap]
+# Native-wide visible-rect widen for the world-map terrain tile window.
+# Terrain renderer (overlay 0x801330E0) builds a centred screen rect
+# (-128, -112, 256, 224) and derives its tile-loop window from it. While
+# native-wide is active (margin 43): left -171, width 342, covering the reveal.
+# Identity at 4:3 / 16:9 STRETCH (margin 0).
+left_site = "0x80132D18"
+width_site = "0x80132D28"
+
+[widescreen.cull]
+# World-map terrain renderer screen-space reject: 0x801334BC ANDs the four
+# vertex sign bits and 0x801334CC skips the tile when they all share a side.
+# While native-wide, force that branch not-taken so tiles whose verts fall
+# outside the 4:3 window (the left reveal) are still drawn into the wide
+# surface instead of leaving the black left strip. Identity at 4:3.
+branch_keep_sites = ["0x801334CC"]
+
+[[widescreen.cull.scale]]
+# World-map object visibility: at 0x80133EB4 `SLT a1,a1,v0` compares the GTE
+# camera-space bound (a1=0x15F90) against |x+y+z|. Scale that bound by the live
+# reveal so houses/caves/towns in the side margins are not culled; identity at
+# 4:3 (margin 0). half_extent = 4:3 screen half-width.
+address = "0x80133EB4"
+expected = "0x00A2282A"
+operand = "rs"
+half_extent = 128
+
 
 [audio]
 # Pull-mode output buffer. The host occasionally blocks for ~300 ms on a

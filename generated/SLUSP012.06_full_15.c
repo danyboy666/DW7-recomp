@@ -21816,7 +21816,7 @@ block_80054A38:
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x11u);
 #endif
-    { uint32_t _pgx1 = cpu->gpr[0]; cpu->gpr[4] = 255;
+    { uint32_t _pgx1 = cpu->gpr[0]; cpu->gpr[4] = 255 + psx_ws_x_margin(); /* ws wide object cull */
     PGXP_ALU(0x240400FFu, cpu->gpr[4], _pgx1, 0x000000FFu); }  /* 0x80054AD4: 0x240400FF */
 #ifdef PSX_COSIM
     cosim_instr(0x80054AD4u);
@@ -21832,7 +21832,7 @@ block_80054A38:
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x4u);
 #endif
-    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)256) ? 1 : 0;
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)(256 + 2 * psx_ws_x_margin())) /* ws wide object cull */ ? 1 : 0;
     PGXP_ALU(0x2C420100u, cpu->gpr[2], _pgx1, 0x0100u); }  /* 0x80054ADC: 0x2C420100 */
 #ifdef PSX_COSIM
     cosim_instr(0x80054ADCu);
@@ -21996,7 +21996,7 @@ block_80054B00:
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x4u);
 #endif
-    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)256) ? 1 : 0;
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)(256 + 2 * psx_ws_x_margin())) /* ws wide object cull */ ? 1 : 0;
     PGXP_ALU(0x2C420100u, cpu->gpr[2], _pgx1, 0x0100u); }  /* 0x80054B14: 0x2C420100 */
 #ifdef PSX_COSIM
     cosim_instr(0x80054B14u);
@@ -22157,7 +22157,7 @@ block_80054B38:
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x4u);
 #endif
-    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)256) ? 1 : 0;
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)(256 + 2 * psx_ws_x_margin())) /* ws wide object cull */ ? 1 : 0;
     PGXP_ALU(0x2C420100u, cpu->gpr[2], _pgx1, 0x0100u); }  /* 0x80054B4C: 0x2C420100 */
 #ifdef PSX_COSIM
     cosim_instr(0x80054B4Cu);
@@ -22462,7 +22462,7 @@ block_80054B70:
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x4u);
 #endif
-    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)256) ? 1 : 0;
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)(256 + 2 * psx_ws_x_margin())) /* ws wide object cull */ ? 1 : 0;
     PGXP_ALU(0x2C420100u, cpu->gpr[2], _pgx1, 0x0100u); }  /* 0x80054BC0: 0x2C420100 */
 #ifdef PSX_COSIM
     cosim_instr(0x80054BC0u);
@@ -22626,7 +22626,7 @@ block_80054BE4:
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x4u);
 #endif
-    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)256) ? 1 : 0;
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)(256 + 2 * psx_ws_x_margin())) /* ws wide object cull */ ? 1 : 0;
     PGXP_ALU(0x2C420100u, cpu->gpr[2], _pgx1, 0x0100u); }  /* 0x80054BF8: 0x2C420100 */
 #ifdef PSX_COSIM
     cosim_instr(0x80054BF8u);
@@ -22793,7 +22793,7 @@ block_80054C1C:
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x4u);
 #endif
-    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)256) ? 1 : 0;
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)(256 + 2 * psx_ws_x_margin())) /* ws wide object cull */ ? 1 : 0;
     PGXP_ALU(0x2C420100u, cpu->gpr[2], _pgx1, 0x0100u); }  /* 0x80054C30: 0x2C420100 */
 #ifdef PSX_COSIM
     cosim_instr(0x80054C30u);
@@ -23042,7 +23042,7 @@ block_80054C54:
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x4u);
 #endif
-    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)256) ? 1 : 0;
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)(256 + 2 * psx_ws_x_margin())) /* ws wide object cull */ ? 1 : 0;
     PGXP_ALU(0x2C420100u, cpu->gpr[2], _pgx1, 0x0100u); }  /* 0x80054C88: 0x2C420100 */
 #ifdef PSX_COSIM
     cosim_instr(0x80054C88u);
@@ -23209,7 +23209,7 @@ block_80054CAC:
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x4u);
 #endif
-    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)256) ? 1 : 0;
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = (cpu->gpr[2] < (uint32_t)(256 + 2 * psx_ws_x_margin())) /* ws wide object cull */ ? 1 : 0;
     PGXP_ALU(0x2C420100u, cpu->gpr[2], _pgx1, 0x0100u); }  /* 0x80054CC0: 0x2C420100 */
 #ifdef PSX_COSIM
     cosim_instr(0x80054CC0u);
@@ -23417,12 +23417,12 @@ block_80054D00:
     #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x4u);
 #endif
-    int _bc_80054D08 = ((int32_t)cpu->gpr[2] >= 0);  /* save branch cond before delay slot */
+    int _bc_80054D08 = ((int32_t)cpu->gpr[2] >= -psx_ws_x_margin()); /* ws wide object cull */  /* save branch cond before delay slot */
     /* delay slot (always executes) */
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x4u);
 #endif
-    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = ((int32_t)cpu->gpr[2] < 256) ? 1 : 0;
+    { uint32_t _pgx1 = cpu->gpr[2]; cpu->gpr[2] = ((int32_t)cpu->gpr[2] < 256 + psx_ws_x_margin()) /* ws wide object cull */ ? 1 : 0;
     PGXP_ALU(0x28420100u, cpu->gpr[2], _pgx1, 0x0100u); }  /* 0x80054D0C: 0x28420100 */
 #ifdef PSX_COSIM
     cosim_instr(0x80054D0Cu);
