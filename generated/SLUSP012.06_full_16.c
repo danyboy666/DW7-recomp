@@ -36485,7 +36485,7 @@ block_80058580:
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x5u);
 #endif
-    int _bc_800585B0 = (cpu->gpr[2] != cpu->gpr[0]);  /* save branch cond before delay slot */
+    int _bc_800585B0 = (cpu->gpr[2] != cpu->gpr[0]) && psx_ws_x_margin() <= 0; /* ws wide-margin keep */
     /* delay slot (always executes) */
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x1u);
@@ -38006,7 +38006,7 @@ block_800587C0:
     #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x5u);
 #endif
-    int _bc_80058808 = (cpu->gpr[2] != cpu->gpr[0]);  /* save branch cond before delay slot */
+    int _bc_80058808 = (cpu->gpr[2] != cpu->gpr[0]) && psx_ws_x_margin() <= 0; /* ws wide-margin keep (quad) */  /* save branch cond before delay slot */
     /* delay slot (always executes) */
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x1u);
@@ -39406,7 +39406,7 @@ block_800589D0:
     #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x5u);
 #endif
-    int _bc_80058A28 = (cpu->gpr[2] != cpu->gpr[0]);  /* save branch cond before delay slot */
+    int _bc_80058A28 = (cpu->gpr[2] != cpu->gpr[0]) && psx_ws_x_margin() <= 0; /* ws wide-margin keep */
     /* delay slot (always executes) */
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x1u);

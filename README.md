@@ -164,7 +164,8 @@ categories:
   **Idle-Loop Skip** (verified same-PC interrupt-boundary skip). Saved to
   `tuning.ini` next to the executable; all default off/authentic.
 - **VIDEO** — **Graphics Mode** (Optimal / Faithful), display ratio (4:3
-  original / 16:9), upscaling (Native/720p/1080p/1440p/4K), dynamic
+  original / 16:9 stretch / 16:9 widescreen 3D), upscaling
+  (Native/720p/1080p/1440p/4K), dynamic
   resolution, fullscreen mode (windowed / borderless / exclusive), texture
   smoothing (Nearest / Bilinear / xBR), anti-aliasing (Off / FXAA / FXAA HQ),
   FMV filter + chroma smoothing, scanlines, dithering, bloom, mipmaps +
@@ -178,10 +179,22 @@ categories:
   **Optimal** is the default and is re-applicable: Match display, fullscreen
   borderless, 4:3, bilinear, FXAA, mipmaps + 4x aniso, bicubic FMV.
   **Faithful** restores the original look: native 240p, nearest, no AA/bloom/
-  mipmaps/chroma, accurate blending on. **16:9** stretches the picture across
-  the full screen (FMV and the game's own 24-bit menus included); DW7 has no
-  widescreen rendering sites, so this is presentation-only and geometrically
-  stretched — 4:3 is the undistorted choice.
+  mipmaps/chroma, accurate blending on. **Display Ratio** has three choices.
+  **4:3 ORIGINAL** is the faithful, undistorted picture. **16:9 STRETCH**
+  fills a widescreen window by stretching the 4:3 frame (FMV and the game's
+  own 24-bit menus included); it is presentation-only and geometrically
+  stretched. **16:9 WIDESCREEN (3D)** renders a genuinely wider horizontal
+  field of view for fields, towns, interiors, the world map and battles, and
+  pillarboxes FMV, menus and other 4:3-pinned screens instead of stretching
+  them. The margins contain **real rendered geometry**, not a stretched copy
+  of the 4:3 frame: the wide compositor renders the scene into a wider
+  surface (with the game's own culling widened so objects crossing the 4:3
+  edge are drawn), while the canonical 4:3 framebuffer stays byte-for-byte
+  untouched. Flat-colour sky/ground bands are extended into the reveal and
+  doorway openings stay black. It is the FF7/FF8-style widescreen hack and
+  needs the OpenGL backend (the wide compositor is GL-only). See
+  [`docs/WIDESCREEN.md`](docs/WIDESCREEN.md) for how it works, the config
+  knobs and the current limitations.
 - **CONTROLLER** — Player 1/2 **device** (Keyboard / a connected controller /
   none), pad mode (**Analog (DualShock)** by default, or Digital), and
   **remapping** of both the keyboard per PS1 button (persisted to

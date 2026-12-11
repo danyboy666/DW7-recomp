@@ -19614,7 +19614,7 @@ block_80051298:
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0xCu);
 #endif
-    { uint32_t _pgx1 = cpu->gpr[2]; uint32_t _pgx2 = cpu->gpr[3]; cpu->gpr[2] = cpu->gpr[2] & cpu->gpr[3];
+    { uint32_t _pgx1 = cpu->gpr[2]; uint32_t _pgx2 = cpu->gpr[3]; { uint32_t _sxy = cpu->gpr[2]; int _m = psx_ws_x_margin(); if (_m > 0) { int _sx = (int16_t)_sxy, _sy = (int16_t)(_sxy >> 16); cpu->gpr[2] = (_sx >= -_m && _sx < 256 + _m && (_sy & 0xFF00) == 0) ? 0u : 1u; } else cpu->gpr[2] = _sxy & cpu->gpr[3]; } /* ws wide point cull */
     PGXP_ALU(0x00431024u, cpu->gpr[2], _pgx1, _pgx2); }  /* 0x800512B0: 0x00431024 */
 #ifdef PSX_COSIM
     cosim_instr(0x800512B0u);

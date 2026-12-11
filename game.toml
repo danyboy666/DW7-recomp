@@ -66,6 +66,67 @@ aspect_ratio = "4:3"
 depth24_trailing_margin = 0
 render_thread = true
 
+[widescreen]
+# The VIDEO menu's "16:9 WIDESCREEN (3D)" ratio renders a genuinely wider
+# horizontal FOV (native-wide) instead of stretching the 4:3 frame. Fields,
+# towns, world map and battles fill the 16:9 window; FMV, menus and other
+# 4:3-pinned screens stay pillarboxed. 4:3 ORIGINAL and 16:9 STRETCH are
+# unaffected. These are runtime knobs (no generated/ regen required).
+native_wide = true
+gte_game_mode = true
+clear_reveal = true
+# Do NOT synthesise wide content by stretching edge-crossing polygons: that
+# leaves jagged holes where the mesh has no real continuation. Show only the
+# geometry the game actually authored; empty space stays black.
+nw_textured_edges = true
+# Edge fill only on the world map (its terrain continues past the 4:3 edge).
+# Elsewhere it duplicates edge texels; real geometry comes from the cull fixes.
+textured_edge_renderers = ["0x801331F0"]
+# Keep native-wide after battles so the EXP/result screen does not fall back
+# to 4:3 black pillars (the battle renderer RA).
+battle_renderers = ["0x800554EC"]
+# Recover PS1-clamped (+/-1024) projected X so real walls/floors that cross
+# the 4:3 edge render into the wide surface instead of being chopped (PGXP).
+nw_projection_correction = true
+# Render the whole wide image in the mirror (one resolution) so the middle and
+# sides share sharpness; the centre is not spliced from the 4:3 image.
+nw_full_mirror = false
+# Stretch the authored flat sky/backdrop polygons sideways in the wide mirror
+# (the canonical 4:3 image is untouched); real 3D geometry is unchanged.
+nw_flat_backdrop = true
+# 3D frames whose GTE renderer is not one of these are bounded interiors
+# (rooms) and present 4:3 instead of widening into black. Town/field,
+# battle and world-map terrain renderers are the exteriors.
+exterior_renderers = ["0x8005486C", "0x800554EC", "0x801331F0"]
+
+[widescreen.worldmap]
+# Native-wide visible-rect widen for the world-map terrain tile window.
+# Terrain renderer (overlay 0x801330E0) builds a centred screen rect
+# (-128, -112, 256, 224) and derives its tile-loop window from it. While
+# native-wide is active (margin 43): left -171, width 342, covering the reveal.
+# Identity at 4:3 / 16:9 STRETCH (margin 0).
+left_site = "0x80132D18"
+width_site = "0x80132D28"
+
+[widescreen.cull]
+# World-map terrain renderer screen-space reject: 0x801334BC ANDs the four
+# vertex sign bits and 0x801334CC skips the tile when they all share a side.
+# While native-wide, force that branch not-taken so tiles whose verts fall
+# outside the 4:3 window (the left reveal) are still drawn into the wide
+# surface instead of leaving the black left strip. Identity at 4:3.
+branch_keep_sites = ["0x801334CC"]
+
+[[widescreen.cull.scale]]
+# World-map object visibility: at 0x80133EB4 `SLT a1,a1,v0` compares the GTE
+# camera-space bound (a1=0x15F90) against |x+y+z|. Scale that bound by the live
+# reveal so houses/caves/towns in the side margins are not culled; identity at
+# 4:3 (margin 0). half_extent = 4:3 screen half-width.
+address = "0x80133EB4"
+expected = "0x00A2282A"
+operand = "rs"
+half_extent = 128
+
+
 [audio]
 # Pull-mode output buffer. The host occasionally blocks for ~300 ms on a
 # guest/CD load; the old 180 ms buffer drained completely and produced an

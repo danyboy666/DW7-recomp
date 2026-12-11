@@ -19908,7 +19908,7 @@ block_80070D2C:
     #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_cyc_step(cpu, 0x5u);
 #endif
-    int _bc_80070D8C = (cpu->gpr[2] != cpu->gpr[0]);  /* save branch cond before delay slot */
+    int _bc_80070D8C = (cpu->gpr[2] != cpu->gpr[0]) && psx_ws_x_margin() <= 0; /* ws wide-margin keep */
     /* delay slot (always executes) */
 #ifdef PSX_ENABLE_BLOCK_CYCLES
     psx_icache_fetch(cpu, 0x80070D90u);
