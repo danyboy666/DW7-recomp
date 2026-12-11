@@ -88,6 +88,12 @@ battle_renderers = ["0x800554EC"]
 # Recover PS1-clamped (+/-1024) projected X so real walls/floors that cross
 # the 4:3 edge render into the wide surface instead of being chopped (PGXP).
 nw_projection_correction = true
+# Render the whole wide image in the mirror (one resolution) so the middle and
+# sides share sharpness; the centre is not spliced from the 4:3 image.
+nw_full_mirror = false
+# Stretch the authored flat sky/backdrop polygons sideways in the wide mirror
+# (the canonical 4:3 image is untouched); real 3D geometry is unchanged.
+nw_flat_backdrop = true
 # 3D frames whose GTE renderer is not one of these are bounded interiors
 # (rooms) and present 4:3 instead of widening into black. Town/field,
 # battle and world-map terrain renderers are the exteriors.

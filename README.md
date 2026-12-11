@@ -184,11 +184,17 @@ categories:
   fills a widescreen window by stretching the 4:3 frame (FMV and the game's
   own 24-bit menus included); it is presentation-only and geometrically
   stretched. **16:9 WIDESCREEN (3D)** renders a genuinely wider horizontal
-  field of view for fields, towns, the world map and battles, and pillarboxes
-  FMV, menus and other 4:3-pinned screens instead of stretching them. It is
-  the FF7/FF8-style widescreen hack and needs the OpenGL backend (the wide
-  compositor is GL-only). In-engine cutscenes are currently classified like
-  gameplay, so they may widen too; per-scene gating is still being refined.
+  field of view for fields, towns, interiors, the world map and battles, and
+  pillarboxes FMV, menus and other 4:3-pinned screens instead of stretching
+  them. The margins contain **real rendered geometry**, not a stretched copy
+  of the 4:3 frame: the wide compositor renders the scene into a wider
+  surface (with the game's own culling widened so objects crossing the 4:3
+  edge are drawn), while the canonical 4:3 framebuffer stays byte-for-byte
+  untouched. Flat-colour sky/ground bands are extended into the reveal and
+  doorway openings stay black. It is the FF7/FF8-style widescreen hack and
+  needs the OpenGL backend (the wide compositor is GL-only). See
+  [`docs/WIDESCREEN.md`](docs/WIDESCREEN.md) for how it works, the config
+  knobs and the current limitations.
 - **CONTROLLER** — Player 1/2 **device** (Keyboard / a connected controller /
   none), pad mode (**Analog (DualShock)** by default, or Digital), and
   **remapping** of both the keyboard per PS1 button (persisted to
