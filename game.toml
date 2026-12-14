@@ -90,7 +90,7 @@ battle_renderers = ["0x800554EC"]
 nw_projection_correction = true
 # Render the whole wide image in the mirror (one resolution) so the middle and
 # sides share sharpness; the centre is not spliced from the 4:3 image.
-nw_full_mirror = false
+nw_full_mirror = true
 # Stretch the authored flat sky/backdrop polygons sideways in the wide mirror
 # (the canonical 4:3 image is untouched); real 3D geometry is unchanged.
 nw_flat_backdrop = true
@@ -98,6 +98,13 @@ nw_flat_backdrop = true
 # (rooms) and present 4:3 instead of widening into black. Town/field,
 # battle and world-map terrain renderers are the exteriors.
 exterior_renderers = ["0x8005486C", "0x800554EC", "0x801331F0"]
+# Renderers that must NOT get the 2D-backdrop magnification (fisheye in
+# the overworld; towns keep the stretched sky fill).
+nm_renderers = []
+# Renderers whose frames present the WHOLE wide image from the mirror (no 4:3
+# centre splice). The village/field renderer measured live; intro/title keep
+# the splice and stay pillarboxed.
+fm_renderers = ["0x80054740"]
 
 [widescreen.worldmap]
 # Native-wide visible-rect widen for the world-map terrain tile window.
