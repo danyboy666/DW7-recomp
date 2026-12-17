@@ -1,3 +1,3 @@
-psxrecomp=b48dadc6 (b48dadc6a285c6768781511659068c3dadad9326)
+psxrecomp=b8dfcd84 (b8dfcd845e7f0668060ab55c2fa7ace47a693ccf)
 recomp-net=e530593 (e53059306824edf4f0aec4aae5ae65151b18535f)
 retcomm-rbengine=2a03e73 (2a03e73693acee0fb78076ea058642c931bef12e)
