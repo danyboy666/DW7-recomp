@@ -79,6 +79,11 @@ clear_reveal = true
 # leaves jagged holes where the mesh has no real continuation. Show only the
 # geometry the game actually authored; empty space stays black.
 nw_textured_edges = true
+# World-map terrain already renders real tiles at native scale into the
+# reveal ([widescreen.worldmap] widens the tile window). Magnifying vertices
+# beyond the 4:3 edges by 342/256 (the default) bends the tile grid at the
+# joins while walking (fisheye). Scale 100 keeps the gate but disables the warp.
+nw_textured_edge_scale = 100
 # Edge fill only on the world map (its terrain continues past the 4:3 edge).
 # Elsewhere it duplicates edge texels; real geometry comes from the cull fixes.
 textured_edge_renderers = ["0x801331F0"]
