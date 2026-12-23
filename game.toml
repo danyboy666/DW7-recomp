@@ -52,6 +52,9 @@ strict = true
 window_title = "DW7 Recompiled"
 memcard_dir = "saves"
 overlay_cache = true
+# Skip the BIOS boot animation on every image (boot-skip axis only; it does
+# not enable kernel-call HLE). Keeps the Sony intro off retail BIOS runs too.
+fast_boot = true
 
 [video]
 # Base renderer settings. The in-game menu (F1 -> Video) defaults to OPTIMAL
