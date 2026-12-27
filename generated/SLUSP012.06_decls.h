@@ -21,6 +21,8 @@ extern int  psx_vsync_query_hle_enter(CPUState* cpu, uint32_t func, uint32_t cou
 extern void psx_ws_sprite_tag(CPUState* cpu);  /* widescreen prim tag (gpu.c) */
 extern void psx_ws_mmx6_bg_stage_init(void);    /* ws 2D stage reveal invalidation (gpu.c) */
 extern int  psx_ws_x_margin(void);  /* widescreen cull-margin term (gpu.c) */
+extern int  psx_ws_sxy_cull3(uint32_t base, int o0, int o1, int o2, int margin); /* margin-aware SXY screen reject */
+extern int  psx_ws_sxy_cull4(uint32_t base, int o0, int o1, int o2, int o3, int margin); /* margin-aware SXY screen reject */
 extern int32_t psx_ws_player_x_bound(int32_t vanilla);  /* typed gameplay X bound */
 extern int32_t psx_ws_screen_x_bound(int32_t vanilla);  /* typed screen-pixel X bound */
 extern int  psx_ws_cull_sltiu(uint32_t sx, uint32_t imm);  /* ws auto screen-x cull (gpu.c) */
