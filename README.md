@@ -236,12 +236,20 @@ native file picker and mounts an image from any folder, adding it to the
 roster. A source build may still declare `[game] discs` / `disc_serials`
 explicitly instead. **CHANGE DISC also records the
 choice as the boot disc** (`settings.toml [disc] selected`), so the next launch
-mounts that disc directly — needed for Disc-2 saves, which should be played by
-booting on Disc 2 rather than swapping mid-session. Note that DW7 is an
-*N-programs* title — Disc 2 boots its own executable (`SLUSP013.46`), so a
-mid-game 1→2 swap still requires Disc 2 to be statically recompiled as a
-second program (framework work, in progress upstream). Until then the menu
-switches the mounted image but the game cannot continue onto Disc 2's program.
+mounts that disc directly — needed for Disc-2 memory-card saves, which should
+be played by booting on Disc 2 rather than swapping mid-session. Note that
+DW7 is an *N-programs* title — Disc 2 boots its own executable
+(`SLUSP013.46`), so a mid-game 1→2 swap still requires Disc 2 to be statically
+recompiled as a second program (framework work, in progress upstream). Until
+then the menu switches the mounted image but the game cannot continue onto
+Disc 2's program.
+
+Save states are tagged with the disc they were taken on
+(`state_<entry>_discN_slotNN.pst`). When both discs are in the roster, a slot
+holding another disc's state is shown in the save-state menu with a `DISC N`
+label; loading it automatically mounts that disc (no tray/lid event) before
+restoring the state. If the needed image cannot be mounted or the load is
+refused, the previously mounted disc and running machine are left untouched.
 
 ### External saves
 
