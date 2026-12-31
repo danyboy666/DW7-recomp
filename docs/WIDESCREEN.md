@@ -33,6 +33,16 @@ objects crossing the 4:3 edge are drawn into the margin.
 - The **post-battle EXP/result screen** stops projecting 3D geometry. The
   runtime keeps native-wide after the battle renderer last ran so the result
   screen keeps real margins instead of falling back to 4:3 black pillars.
+  Full-width fade/tint overlays restore margins from the last live snapshot
+  before tinting, and snapshot capture is skipped on overlay frames so the
+  clean margins are preserved across display buffers.
+- **Battle-start shatter transition**: the game captures the 4:3 frame and
+  shatters it with a full-screen grid of semi-transparent textured triangles.
+  The runtime detects that grid (including its first frame, after the
+  full-screen transition overlay) and stretches its triangles to the full
+  16:9 width, so the shatter effect fills the reveal margins instead of
+  leaving black side bars. In-draw margin snapshot refills are scissor-safe
+  so both sides restore consistently on every framebuffer base.
 
 ## Config knobs (`game.toml` → `[widescreen]`)
 
