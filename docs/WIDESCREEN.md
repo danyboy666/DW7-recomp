@@ -43,6 +43,15 @@ objects crossing the 4:3 edge are drawn into the margin.
   16:9 width, so the shatter effect fills the reveal margins instead of
   leaving black side bars. In-draw margin snapshot refills are scissor-safe
   so both sides restore consistently on every framebuffer base.
+- **Interior / cave margins**: margins are tracked per surface with frame
+  freshness, so stale snapshots are never pasted into scenes whose margins are
+  intentionally black and do not pop in during scene transitions/load gaps.
+  The black-margin guard samples the active draw band (`s_area_y1..y2`) rather
+  than global VRAM quarters, so live partial cave margins are saved and synced
+  across display buffers instead of alternating with black on menus/movement.
+  Fade/tint overlays (such as cave entry) tint live margins in sync with the
+  centre instead of restoring the previous scene's snapshot; non-live battle
+  EXP/result/fade frames still restore their snapshot margins.
 
 ## Config knobs (`game.toml` → `[widescreen]`)
 
