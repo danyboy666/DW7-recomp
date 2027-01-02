@@ -49,9 +49,10 @@ objects crossing the 4:3 edge are drawn into the margin.
   The black-margin guard samples the active draw band (`s_area_y1..y2`) rather
   than global VRAM quarters, so live partial cave margins are saved and synced
   across display buffers instead of alternating with black on menus/movement.
-  Fade/tint overlays (such as cave entry) tint live margins in sync with the
-  centre instead of restoring the previous scene's snapshot; non-live battle
-  EXP/result/fade frames still restore their snapshot margins.
+  Fade/tint overlays (such as cave entry) skip snapshot restore only when the
+  current surface's margins were just painted by a live scene draw, so they
+  tint those live margins in sync with the centre. Battle start/end fades and
+  EXP/result frames restore their snapshot margins before tinting.
 
 ## Config knobs (`game.toml` → `[widescreen]`)
 
